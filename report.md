@@ -1,0 +1,152 @@
+# My view on clean code: *Easy to understand, maintain, and further develop*
+
+<!--
+The template for your report in Assignment 3: copy it to report.md in the root of your repo and write there, never
+in this file. Keep the headings. Replace each comment with your text.
+
+You write the report as you go: most exercises end with a step "Your findings on ..." that tells you which chapter
+to add a few lines to. Bullets are fine while you work; rewrite them into prose before you hand in.
+
+Every claim about your own work needs evidence that only you have: a commit (its SHA, linked), a line of code, a
+number you measured, a mistake you made. A general definition without an example of your own does not count.
+
+doc/writing-the-report.md explains what each part should contain, and how it is graded.
+-->
+
+- **Name:** *Shengyun Sherif*
+- **Email:** *shengyun_bilgin.sherif0034@stud.hkr.se*
+- **Education program:** *TBSE3 Software Development*
+- **Group in Assignment 2:** *the group, and a link to its repo*
+- **Video:** *link to your video, 5 to 7 minutes*
+
+## 1 What I think clean code is, version 1
+
+In my opinion, clean code means that another developer can carry on the development from where I left off.
+
+I strongly believe that giving variables, functions and classes clean names is the beginning. Then comes the structure of the functions and methods, where they should be created in a way to perform a single, clear task without contradictions and with minimal complexity.
+
+I was lucky enough to learn about deterministic algorithms and pure functions, and since then I always think about segmenting my code into small, focused parts to reduce the complexity, improve readability and keep the code predictable.
+
+<!--
+Replace this comment with one to three paragraphs: what makes code easy or hard to read, test and change, in your
+own words, from the code you have met so far.
+
+Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
+change the text afterwards: chapter 11 compares with it, and the commit shows when it was written.
+-->
+
+## 2 The project and its tools
+
+<!--
+How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
+Which helped you, which got in your way, and which would you keep in your next project?
+-->
+
+### What I did
+
+I used the following tools and concepts for the first time. None of them seem overly complex, but I'm only beginning.
+
+- **`uv`**: Adapting to coding with a project manager is not an easy transition; I need more time to take advantage of it.
+
+- **`poe`**: It is very efficient to see the complexity with a single command: `uv run poe metrics`. I believe it will be the tool that I use most during this course, and possibly after.
+
+- **`ruff`**: I didn't use it directly yet, since the files were already formatted. I will provide more insight after more practice.
+
+- **`pytest`**: Running all tests together with `uv run pytest tests/dice -v` is convenient. When I had a failing test, it immediately displayed the name and line of the failing test, together with the error type `AssertionError`.
+
+<!-- ADD OUTPUT FROM TERMINAL -->
+
+- **`coverage`**: Useful tool to generate a coverage report. In addition to terminal output, it can also provide an HTML report to inspect test coverage, which would be convenient to share or present to others.
+
+<!-- I CAN USE THE SAME REPORT FROM THE PRACTICE.MD -->
+
+- **`mermaid`**: Straightforward diagramming syntax. I was already familiar with flowcharts and UML diagrams, and I actually love to have a visual representation of the program I'm working on.
+
+### An open question
+
+### What I think now
+
+## 3 Unit tests
+
+<!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 4 TDD
+
+<!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 5 Code that is hard to test
+
+<!--
+Code that was not written to be tested: what made it hard (input, output, randomness, time, globals),
+characterisation tests, seams, test doubles and monkeypatch.
+-->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 6 Clean code
+
+<!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 7 Metrics
+
+<!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
+
+### What I did
+
+### An open question
+
+### What I think now
+
+## 8 Teamwork in Assignment 2
+
+<!--
+What you saw of your own and your group's work: what was hard or a challenge, in the code and between you, and a
+part of your own work you are pleased with. From your diary and the group's history.
+-->
+
+## 9 My own refactoring
+
+<!--
+A small refactoring of your own, in this repo: the code before, the tests you put around it first, the steps, and
+the code after, measured before and after. Link the commits, and the tags before and after.
+-->
+
+## 10 The whole quiz
+
+<!--
+For grade 4 and 5: the rest of the quiz after chapter 9, under test and refactored, both bugs fixed test first,
+measured before and after. If you aim for grade 3, write "Not done." here.
+-->
+
+## 11 What I think clean code is, version 2
+
+<!--
+Written last. What you think clean code is now, set next to version 1: what changed, what did not, and why. Point to
+the chapters that changed your mind.
+-->
+
+## 12 References
+
+<!-- The sources you refer to in the text: at least one from the course and one from outside it. -->
