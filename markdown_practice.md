@@ -39,4 +39,40 @@ One may use the command `uv run poe metrics` on a bash or zsh terminal to replic
 
 ## Test coverage
 
+![Test coverage report for src/dice/dice.py showing 100% coverage across 19 statements with all lines highlighted in green](img/coverage.png)
+
+*Figure 1. Line-by-line HTML test coverage for `src/dice/dice.py`.*
+
+All 19 executable statements in `src/dice/dice.py` are covered by the test (100% coverage, with 0 missing and 0 partial lines).
+
 ## Diagrams
+
+### Class Diagram
+
+```mermaid
+classDiagram
+  class Hand {
+    +list dice
+    +roll() list
+    +total() int
+  }
+  class Die {
+    +int sides
+    +int value
+    +roll() int
+  }
+  Hand "1" *-- "*" Die : contains
+```
+
+### Flowchart
+
+```mermaid
+flowchart TD
+  Start([Start main]) --> CreateHand[Create Hand with 5 Die objects]
+  CreateHand --> Loop{More dice to roll?}
+  Loop -- Yes --> RollDie[Roll die: randint 1 to sides]
+  RollDie --> Loop
+  Loop -- No --> Total[Calculate Hand.total]
+  Total --> Print[Print rolled values and total]
+  Print --> End([End])
+```
