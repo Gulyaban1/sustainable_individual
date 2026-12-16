@@ -72,7 +72,26 @@ I used the following tools and concepts for the first time. None of them seem ov
 
 ### What I did
 
+- I learned about "arrange", "act" and "assert"
+
+- I played the game in the Python interpreter and took notes while playing. I noticed that reaching to the goal was not enough to win the game, because the program was checking if the player score was above the target score.
+
+<!-- ADD OUTPUT FROM PYTHON INTERPRETER -->
+
+- I learned to set-up fixtures to test the program, which provides the same parameters to tests every time.
+
+- I wrote tests.
+
+- I created a `FakeDie` class, so the tests can use predictable, known values for the dice.
+
+- I run several test cases together with `parametrize`. It is convinent to pass several parameters and have tests for different cases.
+
+- I understand that full test coverage does not mean flawless code. All the program logic must be extensively tested to eliminate bugs.
+
+
 ### An open question
+
+Raising `ValueError`s and `RuntimeError`s, and terminating a game after a wrong input was something I didn't encounter before. I don't know if this actually makes the code easier to test, but I definately need to look at it.
 
 ### What I think now
 
