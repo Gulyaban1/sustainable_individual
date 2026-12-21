@@ -8,7 +8,7 @@
 # [x] 4. the limit is 20 by default
 # [x] 5. the limit can be chosen: HoldAt(10) holds at 10
 # [x] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
-# [ ] 7. rolls when holding is one short of winning: score 95, turn total 4
+# [x] 7. rolls when holding is one short of winning: score 95, turn total 4
 
 import pytest
 
@@ -80,3 +80,11 @@ def test_holds_below_the_limit_when_holding_wins_the_game(game):
     game.turn_total = 5
 
     assert not strategy.wants_to_roll(game)
+
+
+def test_rolls_when_holding_is_one_short_of_winning(game):
+    strategy = HoldAt()
+    game.scores[game.player] = 95
+    game.turn_total = 4
+
+    assert strategy.wants_to_roll(game)
