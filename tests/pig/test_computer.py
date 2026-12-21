@@ -122,7 +122,7 @@ def test_turn_stops_on_one_and_turn_total_is_zero(game, fake_die):
     assert game.player == "Bo"
 
 
-@pytest.mark.xfail(strict=True, reason="play_turn does not return rolled values yet")
+# @pytest.mark.xfail(strict=True, reason="play_turn does not return rolled values yet")
 def test_turn_returns_the_rolled_values(game, fake_die):
     game.die = fake_die(6, 6, 6, 4)
 
