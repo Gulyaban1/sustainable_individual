@@ -22,25 +22,31 @@ def game():
     return PigGame(["Ada", "Bo"])
 
 
+# Combined with
+# test_hold_at_20_rolls_when_turn_total_is_19_and_holds_at_25()
 # @pytest.mark.xfail(strict=True, reason="HoldAt does not decide yet")
-def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
-    strategy = HoldAt(20)
+# def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
+#     strategy = HoldAt(20)
 
-    assert strategy.wants_to_roll(game)
+#     assert strategy.wants_to_roll(game)
 
 
+# Combined with
+# test_hold_at_20_rolls_when_turn_total_is_19_and_holds_at_25()
 # @pytest.mark.xfail(strict=True, reason="HoldAt always returns True")
-def test_hold_at_20_holds_when_the_turn_total_is_20(game):
-    strategy = HoldAt(20)
-    game.turn_total = 20
+# def test_hold_at_20_holds_when_the_turn_total_is_20(game):
+#     strategy = HoldAt(20)
+#     game.turn_total = 20
 
-    assert not strategy.wants_to_roll(game)
+#     assert not strategy.wants_to_roll(game)
 
 
 @pytest.mark.parametrize(
     ("turn_total", "expected"),
     [
+        (0, True),
         (19, True),  # Rolls below the limit
+        (20, False),
         (25, False),  # Holds above the limit
     ],
 )
