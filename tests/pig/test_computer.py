@@ -49,3 +49,18 @@ def test_hold_at_20_rolls_when_turn_total_is_19_and_holds_at_25(game, turn_total
     game.turn_total = turn_total
 
     assert strategy.wants_to_roll(game) is expected
+
+
+@pytest.mark.parametrize(
+    ("turn_total", "expected"),
+    [
+        (19, True),  # Rolls below the default limit
+        (20, False),  # Holds at the default limit
+    ],
+)
+@pytest.mark.xfail(strict=True, reason="HoldAt has no default limit yet")
+def test_the_limit_is_20_by_default(game, turn_total, expected):
+    strategy = HoldAt()  # without any argument to test the default
+    game.turn_total = turn_total
+
+    assert strategy.wants_to_roll(game) is expected
