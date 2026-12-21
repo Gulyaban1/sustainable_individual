@@ -4,15 +4,15 @@ import pytest
 
 from pig.game import PigGame
 
+# # Moved to tests/pig/conftest.py
+# class FakeDie:
+#     """A stand-in for dice.Die whose rolls are given in advance."""
 
-class FakeDie:
-    """A stand-in for dice.Die whose rolls are given in advance."""
+#     def __init__(self, *values: int) -> None:
+#         self.values = list(values)
 
-    def __init__(self, *values: int) -> None:
-        self.values = list(values)
-
-    def roll(self) -> int:
-        return self.values.pop(0)
+#     def roll(self) -> int:
+#         return self.values.pop(0)
 
 
 @pytest.fixture
@@ -40,8 +40,8 @@ def test_the_goal_is_100_when_none_is_given():
 
 
 @pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
-def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
-    game.die = FakeDie(value)
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value, fake_die):
+    game.die = fake_die(value)
 
     game.roll()
 
@@ -57,8 +57,8 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
         ([2, 2, 2, 2, 2, 2], 12),  # many small rolls
     ],
 )
-def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
-    game.die = FakeDie(*rolls)
+def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total, fake_die):
+    game.die = fake_die(*rolls)
 
     for _ in rolls:
         game.roll()
@@ -66,8 +66,8 @@ def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
     assert game.turn_total == turn_total
 
 
-def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
-    game.die = FakeDie(6, 1)
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game, fake_die):
+    game.die = fake_die(6, 1)
 
     game.roll()
     game.roll()
@@ -76,8 +76,8 @@ def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
     assert game.player == "Bo"
 
 
-def test_a_hold_adds_the_turn_total_to_the_score(game):
-    game.die = FakeDie(6, 6, 6)
+def test_a_hold_adds_the_turn_total_to_the_score(game, fake_die):
+    game.die = fake_die(6, 6, 6)
     game.roll()
     game.roll()
     game.roll()
@@ -129,8 +129,8 @@ def test_a_goal_of_1_is_allowed():
     assert game.goal == 1
 
 
-def test_no_roll_after_the_game_is_over(game):
-    game.die = FakeDie(6, 6, 6, 6)
+def test_no_roll_after_the_game_is_over(game, fake_die):
+    game.die = fake_die(6, 6, 6, 6)
     for _ in range(4):
         game.roll()
     game.hold()
@@ -139,8 +139,8 @@ def test_no_roll_after_the_game_is_over(game):
         game.roll()
 
 
-def test_no_hold_after_the_game_is_over(game):
-    game.die = FakeDie(6, 6, 6, 6)
+def test_no_hold_after_the_game_is_over(game, fake_die):
+    game.die = fake_die(6, 6, 6, 6)
     for _ in range(4):
         game.roll()
     game.hold()
@@ -149,8 +149,8 @@ def test_no_hold_after_the_game_is_over(game):
         game.hold()
 
 
-def test_a_score_exactly_at_the_goal_wins(game):
-    game.die = FakeDie(6, 6, 4, 4)
+def test_a_score_exactly_at_the_goal_wins(game, fake_die):
+    game.die = fake_die(6, 6, 4, 4)
     for _ in range(4):
         game.roll()
 
