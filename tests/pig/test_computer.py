@@ -73,7 +73,7 @@ def test_the_limit_can_be_chosen(game):
     assert not strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(strict=True, reason="Logic not implemented yet")
+# @pytest.mark.xfail(strict=True, reason="Logic not implemented yet")
 def test_holds_below_the_limit_when_holding_wins_the_game(game):
     strategy = HoldAt()
     game.scores[game.player] = 95
