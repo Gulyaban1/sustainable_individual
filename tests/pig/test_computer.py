@@ -64,3 +64,10 @@ def test_the_limit_is_20_by_default(game, turn_total, expected):
     game.turn_total = turn_total
 
     assert strategy.wants_to_roll(game) is expected
+
+
+def test_the_limit_can_be_chosen(game):
+    strategy = HoldAt(10)
+    game.turn_total = 10
+
+    assert not strategy.wants_to_roll(game)
