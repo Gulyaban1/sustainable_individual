@@ -5,7 +5,7 @@
 # [x] 1. HoldAt(20) rolls when the turn total is 0
 # [x] 2. HoldAt(20) holds when the turn total is 20
 # [x] 3. HoldAt(20) rolls when the turn total is 19, and holds at 25
-# [ ] 4. the limit is 20 by default
+# [x] 4. the limit is 20 by default
 # [ ] 5. the limit can be chosen: HoldAt(10) holds at 10
 # [ ] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
 # [ ] 7. rolls when holding is one short of winning: score 95, turn total 4
@@ -58,7 +58,7 @@ def test_hold_at_20_rolls_when_turn_total_is_19_and_holds_at_25(game, turn_total
         (20, False),  # Holds at the default limit
     ],
 )
-@pytest.mark.xfail(strict=True, reason="HoldAt has no default limit yet")
+# @pytest.mark.xfail(strict=True, reason="HoldAt has no default limit yet")
 def test_the_limit_is_20_by_default(game, turn_total, expected):
     strategy = HoldAt()  # without any argument to test the default
     game.turn_total = turn_total
