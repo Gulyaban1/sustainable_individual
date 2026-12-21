@@ -101,7 +101,31 @@ Raising `ValueError`s and `RuntimeError`s, and terminating a game after a wrong 
 
 ### What I did
 
+<!-- BULLETS FOR NOW -->
+
+- In this exercise I compared writing code and writing test first approach.
+
+- After a few examples, writing tests (test-driven development) started to make sense.
+
+- While working on failing tests, I convinced myself that writing failing tests steer coding in a safe way.
+
+- Making a failing test green, without breaking the working parts of the program and other tests, forced me to write code in small blocks and think about future usability (Also reusabilitiy?).
+
+- But when compared to the code-first approach, test-driven development is (or at least I am) considerably slower.
+
+- When everything was working and all the tests were green, refactoring the code and improving the general structure were considerably easy.
+
+- Additionally, I saw the benefits of ruff and now using the uv commands more regularly to check for tests, and see the metrics. My general understanding about the development tools improved.
+
+- None of the steps in this exercise were unnecessarily long or complicated.
+
+<!-- EVIDENCE WILL BE ADDED -->
+
 ### An open question
+
+- After this exercise, if I had a verbally described task to perform, would I still be writing the tests first?
+
+- Is it possible to have a coverage which is less than 100% in test-driven development?
 
 ### What I think now
 
