@@ -138,7 +138,21 @@ characterisation tests, seams, test doubles and monkeypatch.
 
 ### What I did
 
+- The code in [`src/pig_cli/play.py`](src/pig_cli/play.py) was difficult to test because input and output were mixed directly into the game logic. Seam 3 was hardest to work through because in addition to input/output, it also used global variables to track of the score, which took more time to untangle. (Commit: `1472565`)
+
+- This exercise showed me the value of characterisation tests: pinning down what a program actually does is essential before changing it's structure. `monkeypatch` was especially useful here because it let me simulate `input`, `random.randint` and `time.sleep` without touching the program.
+
+- Once the characterisation tests were green, I felt confident enough to open seams (`say`, `ask`, `roll`, `pause`) and write plain unit tests with stand-ins (`answers`, `dice`). Now I can delete most of the characterisation tests for rolling, holding and scoring because the unit tests are simpler, cover more, and are easier to extend. I would only keep a minimal check on `main()` and the default `roll_die()`, since unit tests alone reached 89%.
+
+<!-- ADD EVIDENCE FROM COVERAGE -->
+<!-- uv run pytest tests/pig_cli/test_play.py --cov=pig_cli.play --cov-report=term-missing -->
+<!-- uv run poe coverage, from terminal -->
+
 ### An open question
+
+ - Even though this project was relatively small, characterisation tests took a long time to write and I wonder how complicated could it be to write characterisation tests for a larger project.
+
+ - Does %100 coverage in characterisation tests mean all the behavior tested, and how will I understand that the tests I wrote is good enough to start refactoring?
 
 ### What I think now
 
